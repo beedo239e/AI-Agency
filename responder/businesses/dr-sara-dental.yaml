@@ -1,0 +1,52 @@
+# Sample business profile (fictional). One file per client.
+id: dr-sara-dental
+name: عيادة د. سارة للأسنان
+type: clinic
+# WhatsApp Cloud API phone number ID for this client (from Meta). Empty = simulator only.
+whatsapp_phone_number_id: ""
+# Owner/staff WhatsApp numbers (international format, digits only) that receive handoff alerts
+# and may send admin commands (#pause, #resume, #status).
+staff_numbers: []
+timezone: Asia/Baghdad
+hours:
+  sat: "16:00-22:00"
+  sun: "16:00-22:00"
+  mon: "16:00-22:00"
+  tue: "16:00-22:00"
+  wed: "16:00-22:00"
+  thu: "16:00-21:00"
+  fri: closed
+location:
+  address: بغداد، المنصور، شارع 14 رمضان، فوق صيدلية الحياة، الطابق الأول
+  maps_url: https://maps.google.com/?q=33.3152,44.3661
+services:
+  - name: كشف واستشارة
+    price: 15,000 دينار
+    duration_min: 20
+  - name: تنظيف أسنان
+    price: 35,000 دينار
+    duration_min: 40
+  - name: حشوة تجميلية
+    price: من 50,000 دينار
+    duration_min: 45
+    notes: السعر النهائي يتحدد بعد الكشف
+  - name: تبييض أسنان
+    price: 150,000 دينار
+    duration_min: 60
+faq:
+  - q: هل تقبلون التأمين؟
+    a: حالياً لا نتعامل مع شركات التأمين، الدفع نقداً أو زين كاش.
+  - q: هل الطبيبة تستقبل أطفال؟
+    a: إي، نستقبل الأطفال من عمر 4 سنوات.
+  - q: أكو موقف سيارات؟
+    a: أكو موقف عام مقابل العيادة.
+policies:
+  - الحجز يتأكد بعد ما يرد عليه موظف العيادة.
+  - إلغاء الموعد قبل 3 ساعات على الأقل.
+# Topics the assistant must never handle itself: always hand off to staff.
+handoff_topics:
+  - التشخيص أو أي سؤال طبي عن الألم أو الأدوية
+  - الشكاوى
+  - الخصومات والأسعار الخاصة
+  - الحالات الطارئة
+tone: ودود ومحترم، لهجة عراقية بسيطة، جمل قصيرة، إيموجي قليل.

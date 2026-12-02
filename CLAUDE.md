@@ -6,9 +6,10 @@ Working memory for Claude (and any teammate) on this repo. Read this first every
 An early-stage startup project. The product idea is still being defined; the founder will
 feed resources and requirements over many sessions until we have a real codebase.
 
-**Current phase:** Phase 1 — Marketing website v2 (`website/`, Astro, see ADR 0002).
-The client platform (dashboard / AI assistant backend) is NOT started yet; don't scaffold it
-until the founders confirm its scope (record in `docs/decisions/`).
+**Current phase:** Website v2 is live (`website/`, ADR 0002). Now building the first product:
+the **WhatsApp AI responder** prototype (`responder/`, ADR 0004, `docs/06-whatsapp-responder.md`).
+The wider platform (dashboard, billing, admin console in `docs/05-platform.md`) is not started;
+confirm scope with the founders before scaffolding it.
 
 **Team:** two founders. The founder in this chat = senior software engineer; Ammar = business side.
 Delivery is founders + AI tools only (no freelancers), so favour automated, productized services.
@@ -39,7 +40,9 @@ Act like a **senior software engineer** on every change, however small:
 | `docs/03-services-and-pricing.md` | Service catalogue, pricing, claims to confirm |
 | `docs/04-tools-and-subscriptions.md` | Tools we pay for vs. client pays for |
 | `docs/05-platform.md` | Platform proposal: modules, MVP, journey, tech outline |
+| `docs/06-whatsapp-responder.md` | WhatsApp responder: customer / business / Zayoni views, flows, roadmap |
 | `website/` | Marketing site (Astro). See `website/README.md` |
+| `responder/` | WhatsApp AI responder service (TypeScript). See `responder/README.md` |
 | `docs/decisions/` | ADRs — one file per important decision (`NNNN-title.md`) |
 | `docs/open-questions.md` | Things we still need answers to |
 | `resources/inbox/` | Raw material the founder drops in (PDFs, notes, screenshots, links) |
@@ -58,6 +61,11 @@ Act like a **senior software engineer** on every change, however small:
 - **Public site: https://beedo239e.github.io/AI-Agency/** (GitHub Pages, `gh-pages` branch, auto-built by `.github/workflows/pages.yml` on every push to `main` that touches `website/`). Netlify (`zayoni-ai.netlify.app`) is unreachable from the founder's network in Egypt/Iraq: don't rely on it.
 - The repo is meant to be **public**: never commit secrets, client data or private contacts.
 - Verify visually (Playwright screenshots, desktop + mobile, RTL + LTR) after UI changes; `npm run build` must pass.
+
+## Responder rules
+- Safety is product: answers only from the business profile; medical/dosage/complaint topics always hand off; bookings/orders are requests until staff confirm. Changes to `src/engine/prompt.ts` or `copy.ts` need a test.
+- `npm test` and `npm run typecheck` must pass; try the flow in the simulator before saying done.
+- Sample businesses in `responder/businesses/` are fictional. Real client profiles may hold private data: keep them out of this public repo (load from a private location/env when the pilot starts).
 
 ## Git
 - `main` is the source of truth and the only branch that deploys the website. The founders edit `main` directly.

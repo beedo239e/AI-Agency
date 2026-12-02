@@ -19,7 +19,13 @@
 - [ ] Iraqi WhatsApp number (replace +1)
 - [ ] Deploy to Cloudflare Pages + point zayoniai.com
 
-## Phase 2 — Client platform prototype
+## Phase 2 — WhatsApp responder prototype (current)
+- [x] Engine, guardrails, WhatsApp Cloud API adapter, simulator, tests (`responder/`, ADR 0004)
+- [ ] Meta developer app + test number; public HTTPS host for the webhook
+- [ ] Anthropic API key in the server env; measure cost per conversation
+- [ ] Pilot with 1 clinic + 1 pharmacy; staff-alert and reminder templates
+
+## Phase 2b — Client platform
 - AI assistant on WhatsApp Cloud API (multi-tenant), knowledge base per client, handoff, dashboard
 - Scope to be defined with founders
 
