@@ -1,0 +1,30 @@
+---
+import Base from "../layouts/Base.astro";
+import { t, type Lang } from "../i18n";
+import { site } from "../data/site";
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const p = t(lang).privacy;
+const fill = (s: string) => s.replace("{wa}", site.whatsappDisplay);
+---
+<Base lang={lang} title={p.metaTitle} description={p.intro}>
+  <article class="section">
+    <div class="container privacy">
+      <h1 class="h2">{p.title}</h1>
+      <p class="muted">{p.updated}</p>
+      <p class="lead">{p.intro}</p>
+      {p.sections.map((s) => (
+        <section id={s.id}>
+          <h2>{s.h}</h2>
+          <ul>{s.items.map((i) => <li>{fill(i)}</li>)}</ul>
+        </section>
+      ))}
+    </div>
+  </article>
+</Base>
+<style>
+  .privacy { max-width: 760px; }
+  .privacy section { margin-block-start: 2rem; }
+  .privacy h2 { font-size: var(--fs-lg); margin-block-end: .5rem; }
+  .privacy ul { padding-inline-start: 1.25rem; display: grid; gap: .4rem; color: var(--ink-2); }
+</style>

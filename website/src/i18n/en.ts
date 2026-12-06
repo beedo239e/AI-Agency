@@ -265,6 +265,7 @@ const en: Dict = {
     company: "Zayoni",
     follow: "Follow us",
     contact: "Contact",
+    privacy: "Privacy",
     rights: "All rights reserved.",
   },
   pricingPage: {
@@ -304,6 +305,20 @@ const en: Dict = {
     faq: "Questions",
     other: "Other services you may need",
     cta: "Book a free demo",
+  },
+  privacy: {
+    title: "Privacy Policy",
+    metaTitle: "Privacy Policy | Zayoni",
+    updated: "Last updated: December 2026",
+    intro: "Zayoni provides AI services to businesses, including an assistant that replies to customers on WhatsApp. This page explains what data we handle and how we protect it.",
+    sections: [
+      { id: "collect", h: "What we collect", items: ["From the website form: your name, business name, WhatsApp number, industry and message.", "When we run the assistant for a business: messages customers send to that business's WhatsApp number, plus the profile name and phone number WhatsApp provides.", "Business information the owner gives us: services, prices, opening hours and address."] },
+      { id: "use", h: "How we use it", items: ["To reply to customers on behalf of the business, record booking and order requests, and alert the business's staff.", "To contact you about the demo you requested.", "To improve the service. We do not sell data or use it for advertising."] },
+      { id: "share", h: "Who we share it with", items: ["Meta (WhatsApp), to send and receive messages through the WhatsApp Business Platform.", "The AI provider that generates replies, only as needed to write the reply.", "The hosting provider that runs our servers.", "The business you are messaging, which is responsible for its conversations with its customers."] },
+      { id: "keep", h: "Retention and security", items: ["We keep conversations for as long as the business is subscribed, or until deletion is requested.", "We use encrypted connections and limited access permissions."] },
+      { id: "data-deletion", h: "Data deletion", items: ["You can ask us to delete your data or conversations at any time by messaging us on WhatsApp from the same number with “delete my data”.", "We complete the request within 30 days and confirm it to you."] },
+      { id: "contact", h: "Contact", items: ["For any privacy question, message us on WhatsApp: {wa}"] },
+    ],
   },
   notFound: {
     title: "Page not found",
