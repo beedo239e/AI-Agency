@@ -43,6 +43,7 @@ Act like a **senior software engineer** on every change, however small:
 | `docs/06-whatsapp-responder.md` | WhatsApp responder: customer / business / Zayoni views, flows, roadmap |
 | `website/` | Marketing site (Astro). See `website/README.md` |
 | `responder/` | WhatsApp AI responder service (TypeScript). See `responder/README.md` |
+| `test-bot/` | Founder's standalone single-number WhatsApp bot on Grok (experiment, not the product). Keep it separate from `responder/` |
 | `docs/decisions/` | ADRs — one file per important decision (`NNNN-title.md`) |
 | `docs/open-questions.md` | Things we still need answers to |
 | `resources/inbox/` | Raw material the founder drops in (PDFs, notes, screenshots, links) |
