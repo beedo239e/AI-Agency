@@ -1,7 +1,7 @@
-// Single WhatsApp test bot: WhatsApp Cloud API webhook → Grok → reply.
+// Single WhatsApp test bot: WhatsApp Cloud API webhook → AI (Groq, Grok, ...) → reply.
 // Run: node --env-file=.env bot.mjs
 import { createServer } from "node:http";
-import { askGrok, env, parseMessages, sendWhatsApp, verifySignature } from "./lib.mjs";
+import { askAI, env, modelName, parseMessages, sendWhatsApp, verifySignature } from "./lib.mjs";
 
 const PORT = Number(env("PORT", "3000"));
 const HISTORY = 12;                 // messages of context kept per customer
@@ -19,11 +19,11 @@ async function handle({ id, from, text }) {
   history.push({ role: "user", content: text });
   let reply;
   try {
-    const out = await askGrok(history.slice(-HISTORY));
+    const out = await askAI(history.slice(-HISTORY));
     reply = out.text;
     log(`→ ${from}: ${reply}`, out.usage ? `(tokens in ${out.usage.prompt_tokens} / out ${out.usage.completion_tokens})` : "");
   } catch (err) {
-    log("Grok error:", err.message);
+    log("AI error:", err.message);
     reply = "وصلت رسالتك 👍 راح يرد عليك موظف بأقرب وقت.";
   }
   history.push({ role: "assistant", content: reply });
@@ -62,6 +62,6 @@ createServer((req, res) => {
   if (url.pathname === "/") return res.writeHead(200, { "Content-Type": "text/plain; charset=utf-8" }).end("Test bot is running ✅");
   res.writeHead(404).end();
 }).listen(PORT, () => {
-  log(`Test bot on http://localhost:${PORT}  | model: ${process.env.XAI_MODEL || "(XAI_MODEL not set!)"}`);
+  log(`Test bot on http://localhost:${PORT}  | model: ${modelName()}`);
   if (!process.env.WHATSAPP_APP_SECRET) log("⚠️  WHATSAPP_APP_SECRET not set: webhook signatures are not checked");
 });

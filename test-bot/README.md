@@ -1,18 +1,18 @@
-# Single WhatsApp test bot (Grok)
+# Single WhatsApp test bot
 
-A **standalone experiment**: one WhatsApp number, one business, answers with Grok (xAI).
+A **standalone experiment**: one WhatsApp number, one business, answers with any OpenAI-compatible AI provider (Groq, xAI Grok, ...).
 It is **not** the startup product (that is `../responder/`): no database, no multi-client, history kept in memory only.
 
 - No `npm install`: plain Node 22+, zero dependencies.
 - `prompt.md`: the business info and rules. Edit it any time; it is re-read on every message.
 
-## 1. Try Grok in the terminal first (no WhatsApp)
+## 1. Try the AI in the terminal first (no WhatsApp)
 ```bash
 cd test-bot
 cp .env.example .env        # Windows PowerShell: copy .env.example .env
-# put XAI_API_KEY in .env, then see which models your key can use:
+# put AI_BASE_URL + AI_API_KEY in .env, then see which models your key can use:
 node --env-file=.env chat.mjs --models
-# put one of them in XAI_MODEL, then chat:
+# put one of them in AI_MODEL, then chat:
 node --env-file=.env chat.mjs
 ```
 
